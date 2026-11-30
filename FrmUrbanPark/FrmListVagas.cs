@@ -55,21 +55,24 @@ namespace FrmUrbanPark
         {
             ctrStatusVagas cardSelecionado = (ctrStatusVagas)sender;
 
-            if(cardSelecionado.StatusVaga == StatusVaga.Livre)
+            if (cardSelecionado.StatusVaga == StatusVaga.Livre)
 
             { //Inicializa o formulário de entrada e passa as informações da vaga.
-                frmRegistrarEntrada frmRegistrarEntrada = new frmRegistrarEntrada(cardSelecionado.NumeroVaga,cardSelecionado.IdVaga);
+                frmRegistrarEntrada frmRegistrarEntrada = new frmRegistrarEntrada(cardSelecionado.NumeroVaga, cardSelecionado.IdVaga);
 
-                frmRegistrarEntrada.ShowDialog();
-            }
-            else
-            {
-                frmRegistrarSaida frmRegistrarSaida = new frmRegistrarSaida();
+                if (frmRegistrarEntrada.ShowDialog() == DialogResult.OK)
+                {
+                    carregarDadosEMontarVisualizacao();
+                }
+                else
+                {
+                    frmRegistrarSaida frmRegistrarSaida = new frmRegistrarSaida(
+                        cardSelecionado.NumeroVaga, cardSelecionado.IdVaga);
 
-                frmRegistrarSaida.ShowDialog();
+                    frmRegistrarSaida.ShowDialog();
+                }
             }
         }
-
 
         private void flwCardVagas_Paint(object sender, PaintEventArgs e)
         {

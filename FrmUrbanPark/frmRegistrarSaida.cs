@@ -12,10 +12,20 @@ namespace FrmUrbanPark
 {
     public partial class frmRegistrarSaida : Form
     {
+        private string _numVaga;
+        private int _idVaga;
+
         public frmRegistrarSaida()
         {
             InitializeComponent();
         }
+
+        public frmRegistrarSaida(string numVaga, int idVaga) : this()
+        {
+            _numVaga = numVaga;
+            _idVaga = idVaga;
+        }
+
 
         private void txtNumeroVaga_TextChanged(object sender, EventArgs e)
         {
