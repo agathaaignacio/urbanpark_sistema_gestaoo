@@ -41,7 +41,7 @@
             txtNomeCliente = new TextBox();
             lblCliente = new Label();
             grpMovimentacao = new GroupBox();
-            dateTimePicker1 = new DateTimePicker();
+            dtInfHrEntrada = new DateTimePicker();
             lblHoraEntrada = new Label();
             dtInfoDtEntrada = new DateTimePicker();
             lblDataEntrada = new Label();
@@ -177,7 +177,7 @@
             // 
             // grpMovimentacao
             // 
-            grpMovimentacao.Controls.Add(dateTimePicker1);
+            grpMovimentacao.Controls.Add(dtInfHrEntrada);
             grpMovimentacao.Controls.Add(lblHoraEntrada);
             grpMovimentacao.Controls.Add(dtInfoDtEntrada);
             grpMovimentacao.Controls.Add(lblDataEntrada);
@@ -192,15 +192,16 @@
             grpMovimentacao.TabStop = false;
             grpMovimentacao.Text = "Movimentação";
             // 
-            // dateTimePicker1
+            // dtInfHrEntrada
             // 
-            dateTimePicker1.CustomFormat = "HH:mm";
-            dateTimePicker1.Font = new Font("Tahoma", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dateTimePicker1.Format = DateTimePickerFormat.Custom;
-            dateTimePicker1.Location = new Point(128, 61);
-            dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(82, 26);
-            dateTimePicker1.TabIndex = 6;
+            dtInfHrEntrada.CustomFormat = "HH:mm";
+            dtInfHrEntrada.Font = new Font("Tahoma", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dtInfHrEntrada.Format = DateTimePickerFormat.Custom;
+            dtInfHrEntrada.Location = new Point(128, 61);
+            dtInfHrEntrada.Name = "dtInfHrEntrada";
+            dtInfHrEntrada.ShowUpDown = true;
+            dtInfHrEntrada.Size = new Size(82, 26);
+            dtInfHrEntrada.TabIndex = 6;
             // 
             // lblHoraEntrada
             // 
@@ -268,6 +269,7 @@
             btnRegistrarEntrada.Text = "Registrar Entrada";
             btnRegistrarEntrada.TextAlign = ContentAlignment.MiddleRight;
             btnRegistrarEntrada.UseVisualStyleBackColor = false;
+            btnRegistrarEntrada.Click += btnRegistrarEntrada_Click;
             // 
             // btnCancelar
             // 
@@ -332,6 +334,6 @@
         private DateTimePicker dtInfoHrEntrada;
         private Button btnRegistrarEntrada;
         private Button btnCancelar;
-        private DateTimePicker dateTimePicker1;
+        private DateTimePicker dtInfHrEntrada;
     }
 }
