@@ -243,6 +243,7 @@
             txtVagaSelecionada.Name = "txtVagaSelecionada";
             txtVagaSelecionada.Size = new Size(122, 25);
             txtVagaSelecionada.TabIndex = 1;
+
             // 
             // lblVagaSelecionada
             // 

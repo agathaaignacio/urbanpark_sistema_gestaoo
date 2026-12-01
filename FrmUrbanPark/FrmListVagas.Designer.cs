@@ -34,11 +34,11 @@
             // flwCardVagas
             // 
             flwCardVagas.Dock = DockStyle.Bottom;
-            flwCardVagas.Location = new Point(0, 42);
+            flwCardVagas.Location = new Point(0, 108);
             flwCardVagas.Margin = new Padding(5);
             flwCardVagas.Name = "flwCardVagas";
             flwCardVagas.Padding = new Padding(15);
-            flwCardVagas.Size = new Size(800, 450);
+            flwCardVagas.Size = new Size(905, 479);
             flwCardVagas.TabIndex = 0;
             flwCardVagas.Paint += flwCardVagas_Paint;
             // 
@@ -46,7 +46,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 492);
+            ClientSize = new Size(905, 587);
             Controls.Add(flwCardVagas);
             Name = "frmListVagas";
             Text = "frmListVagas";

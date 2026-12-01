@@ -19,7 +19,7 @@ namespace FrmUrbanPark
         private string _numVaga;
         private int _idVaga;
 
-        private DadosEntradaVeiculo? dadosVeiculo = null;  // não precisa de get set 
+        private DadosEntradaVeiculo? dadosVeiculo = null;
 
         public frmRegistrarEntrada()
         {
@@ -77,7 +77,7 @@ namespace FrmUrbanPark
             - id_funcionario - OK
             */
 
-            if(dadosVeiculo == null)
+            if (dadosVeiculo == null)
             {
                 MessageBox.Show("Não foi possível encontrar o veículo");
                 return;
@@ -96,7 +96,7 @@ namespace FrmUrbanPark
             int idFuncionario = 4;
 
 
-            Movimentacao novaMovimentacao = new Movimentacao(idVeiculo,idVaga,idFuncionario,dataHoraEntrada);
+            Movimentacao novaMovimentacao = new Movimentacao(idVeiculo, idVaga, idFuncionario, dataHoraEntrada);
 
             if (MovimentacaoRepository.RegistrarEntrada(novaMovimentacao))
             {
@@ -105,5 +105,7 @@ namespace FrmUrbanPark
 
 
         }
+
+
     }
 }

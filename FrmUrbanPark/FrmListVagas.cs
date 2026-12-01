@@ -64,13 +64,14 @@ namespace FrmUrbanPark
                 {
                     carregarDadosEMontarVisualizacao();
                 }
-                else
-                {
-                    frmRegistrarSaida frmRegistrarSaida = new frmRegistrarSaida(
-                        cardSelecionado.NumeroVaga, cardSelecionado.IdVaga);
+                
+            }
+            else
+            {
+                frmRegistrarSaida frmRegistrarSaida = new frmRegistrarSaida(
+                    cardSelecionado.NumeroVaga, cardSelecionado.IdVaga);
 
-                    frmRegistrarSaida.ShowDialog();
-                }
+                frmRegistrarSaida.ShowDialog();
             }
         }
 

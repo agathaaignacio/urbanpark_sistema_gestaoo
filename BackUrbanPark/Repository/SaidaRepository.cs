@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace BackUrbanPark.Repository
 {
-    public static class SaidaVeiculoRepository
+    public static class SaidaRepository
     {
         private const string SqlBuscarMovimentacaoAberta = @"
             SELECT

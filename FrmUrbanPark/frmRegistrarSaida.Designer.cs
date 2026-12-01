@@ -101,6 +101,7 @@
             grpBuscarVeiculo.TabIndex = 1;
             grpBuscarVeiculo.TabStop = false;
             grpBuscarVeiculo.Text = "Buscar Veículo";
+            grpBuscarVeiculo.Enter += grpBuscarVeiculo_Enter;
             // 
             // btnBuscarPorPlaca
             // 
@@ -114,6 +115,7 @@
             btnBuscarPorPlaca.Text = "Buscar por Placa";
             btnBuscarPorPlaca.TextAlign = ContentAlignment.MiddleRight;
             btnBuscarPorPlaca.UseVisualStyleBackColor = true;
+            btnBuscarPorPlaca.Click += btnBuscarPorPlaca_Click_1;
             // 
             // mskPlacaveiculo
             // 
@@ -156,7 +158,6 @@
             txtNumeroVaga.Name = "txtNumeroVaga";
             txtNumeroVaga.Size = new Size(124, 27);
             txtNumeroVaga.TabIndex = 9;
-            txtNumeroVaga.TextChanged += txtNumeroVaga_TextChanged;
             // 
             // txtNomeCliente
             // 
@@ -225,12 +226,11 @@
             // txtDataHoraEntrada
             // 
             txtDataHoraEntrada.Font = new Font("Tahoma", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            txtDataHoraEntrada.Location = new Point(164, 27);
+            txtDataHoraEntrada.Location = new Point(164, 19);
             txtDataHoraEntrada.Name = "txtDataHoraEntrada";
             txtDataHoraEntrada.ReadOnly = true;
             txtDataHoraEntrada.Size = new Size(173, 26);
             txtDataHoraEntrada.TabIndex = 10;
-            txtDataHoraEntrada.Text = "22/01/2026 08:15";
             // 
             // dtInfoHrSaida
             // 
@@ -353,7 +353,6 @@
             txtInfoTempoPermanencia.Name = "txtInfoTempoPermanencia";
             txtInfoTempoPermanencia.Size = new Size(152, 27);
             txtInfoTempoPermanencia.TabIndex = 8;
-            txtInfoTempoPermanencia.TextChanged += textBox1_TextChanged;
             // 
             // lblTempoPermanencia
             // 
@@ -391,6 +390,7 @@
             btnRegistrarSaida.Text = "Registrar Saída";
             btnRegistrarSaida.TextAlign = ContentAlignment.MiddleRight;
             btnRegistrarSaida.UseVisualStyleBackColor = false;
+            btnRegistrarSaida.Click += btnRegistrarSaida_Click;
             // 
             // btnCancelar
             // 
