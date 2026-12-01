@@ -17,10 +17,6 @@ namespace FrmUrbanPark
         private string _numVaga;
         private int _idVaga;
 
-
-        private DadosSaidaVeiculo? dadosSaidaVeiculo = null;
-
-
         public frmRegistrarSaida()
         {
             InitializeComponent();
@@ -35,54 +31,24 @@ namespace FrmUrbanPark
 
         private void frmRegistrarSaida_Load(object sender, EventArgs e)
         {
-            txtNumeroVaga.Text = _numVaga;
-            txtNumeroVaga.Enabled = false;
+            DadosSaidaVeiculo? dadosSaida = SaidaRepository.BuscarMovimentacaoAbertaPorIdVaga(_idVaga);
 
-
-                
-
-        }
-
-
-        private void btnRegistrarSaida_Click(object sender, EventArgs e)
-        {
-
-
-            if (dadosSaidaVeiculo == null)
+            if (dadosSaida == null)
             {
-                MessageBox.Show("Não foi possível localizar o veículo");
+                MessageBox.Show("Movimentação não encontrada", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
 
+            mskPlacaveiculo.Text = dadosSaida.Placa;
+            txtNomeCliente.Text = dadosSaida.NomeCliente;
+            txtCorModelo.Text = $"{dadosSaida.Modelo}|{dadosSaida.Cor}";
+            txtNumeroVaga.Text = dadosSaida.NumeroVaga.ToString();
+            dtInfDtHoraEntrada.Text = dadosSaida.DataHoraEntrada.ToString();
 
-
-        }
-
-        private void grpBuscarVeiculo_Enter(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnBuscarPorPlaca_Click_1(object sender, EventArgs e)
-        {
-            dadosSaidaVeiculo = new DadosSaidaVeiculo();
-
-            dadosSaidaVeiculo = SaidaRepository.BuscarMovimentacaoAbertaPorPlaca(mskPlacaveiculo.Text);
-
-            if (dadosSaidaVeiculo == null)
-            {
-                MessageBox.Show("Veículo não encontrado", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-
-                btnRegistrarSaida.Enabled = false;
-                txtNomeCliente.Clear();
-                txtCorModelo.Clear();
-
-                return;
-            }
-
-            btnRegistrarSaida.Enabled = false;
-            txtNomeCliente.Text = dadosSaidaVeiculo.NomeCliente;
-            txtCorModelo.Text = $"{dadosSaidaVeiculo.Modelo}|{dadosSaidaVeiculo.Cor}";
+            dtInfoDtSaida.Value = DateTime.Now.Date;
+            dtInfoHrSaida.Value = DateTime.Today
+                .AddHours(DateTime.Now.Hour)
+                .AddMinutes(DateTime.Now.Minute);
         }
 
         private void txtNumeroVaga_TextChanged(object sender, EventArgs e)

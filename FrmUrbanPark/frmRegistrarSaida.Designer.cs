@@ -43,7 +43,7 @@
             lblCorModelo = new Label();
             lblCliente = new Label();
             grpMovimentacao = new GroupBox();
-            txtDataHoraEntrada = new TextBox();
+            dtInfDtHoraEntrada = new DateTimePicker();
             dtInfoHrSaida = new DateTimePicker();
             lblHoraSaida = new Label();
             dtInfoDtSaida = new DateTimePicker();
@@ -101,7 +101,6 @@
             grpBuscarVeiculo.TabIndex = 1;
             grpBuscarVeiculo.TabStop = false;
             grpBuscarVeiculo.Text = "Buscar Veículo";
-            grpBuscarVeiculo.Enter += grpBuscarVeiculo_Enter;
             // 
             // btnBuscarPorPlaca
             // 
@@ -115,7 +114,6 @@
             btnBuscarPorPlaca.Text = "Buscar por Placa";
             btnBuscarPorPlaca.TextAlign = ContentAlignment.MiddleRight;
             btnBuscarPorPlaca.UseVisualStyleBackColor = true;
-            btnBuscarPorPlaca.Click += btnBuscarPorPlaca_Click_1;
             // 
             // mskPlacaveiculo
             // 
@@ -208,7 +206,7 @@
             // 
             // grpMovimentacao
             // 
-            grpMovimentacao.Controls.Add(txtDataHoraEntrada);
+            grpMovimentacao.Controls.Add(dtInfDtHoraEntrada);
             grpMovimentacao.Controls.Add(dtInfoHrSaida);
             grpMovimentacao.Controls.Add(lblHoraSaida);
             grpMovimentacao.Controls.Add(dtInfoDtSaida);
@@ -223,14 +221,16 @@
             grpMovimentacao.TabStop = false;
             grpMovimentacao.Text = "Movimentação";
             // 
-            // txtDataHoraEntrada
+            // dtInfDtHoraEntrada
             // 
-            txtDataHoraEntrada.Font = new Font("Tahoma", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            txtDataHoraEntrada.Location = new Point(164, 19);
-            txtDataHoraEntrada.Name = "txtDataHoraEntrada";
-            txtDataHoraEntrada.ReadOnly = true;
-            txtDataHoraEntrada.Size = new Size(173, 26);
-            txtDataHoraEntrada.TabIndex = 10;
+            dtInfDtHoraEntrada.CustomFormat = "dd/MM/yyyy HH:mm";
+            dtInfDtHoraEntrada.Font = new Font("Tahoma", 11F, FontStyle.Bold);
+            dtInfDtHoraEntrada.Format = DateTimePickerFormat.Custom;
+            dtInfDtHoraEntrada.Location = new Point(164, 22);
+            dtInfDtHoraEntrada.Name = "dtInfDtHoraEntrada";
+            dtInfDtHoraEntrada.Size = new Size(201, 25);
+            dtInfDtHoraEntrada.TabIndex = 5;
+            dtInfDtHoraEntrada.Value = new DateTime(2026, 11, 26, 18, 10, 28, 0);
             // 
             // dtInfoHrSaida
             // 
@@ -256,7 +256,7 @@
             // dtInfoDtSaida
             // 
             dtInfoDtSaida.Font = new Font("Tahoma", 11F, FontStyle.Bold);
-            dtInfoDtSaida.Format = DateTimePickerFormat.Custom;
+            dtInfoDtSaida.Format = DateTimePickerFormat.Short;
             dtInfoDtSaida.Location = new Point(104, 72);
             dtInfoDtSaida.Name = "dtInfoDtSaida";
             dtInfoDtSaida.Size = new Size(120, 25);
@@ -390,7 +390,6 @@
             btnRegistrarSaida.Text = "Registrar Saída";
             btnRegistrarSaida.TextAlign = ContentAlignment.MiddleRight;
             btnRegistrarSaida.UseVisualStyleBackColor = false;
-            btnRegistrarSaida.Click += btnRegistrarSaida_Click;
             // 
             // btnCancelar
             // 
@@ -466,6 +465,6 @@
         private TextBox txtInfoTarifa;
         private Panel pnlValorPagar;
         private Button btnCancelar;
-        private TextBox txtDataHoraEntrada;
+        private DateTimePicker dtInfDtHoraEntrada;
     }
 }
