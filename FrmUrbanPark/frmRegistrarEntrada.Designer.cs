@@ -243,7 +243,6 @@
             txtVagaSelecionada.Name = "txtVagaSelecionada";
             txtVagaSelecionada.Size = new Size(122, 25);
             txtVagaSelecionada.TabIndex = 1;
-
             // 
             // lblVagaSelecionada
             // 
@@ -287,6 +286,7 @@
             btnCancelar.Text = "Cancelar";
             btnCancelar.TextAlign = ContentAlignment.MiddleRight;
             btnCancelar.UseVisualStyleBackColor = false;
+            btnCancelar.Click += btnCancelar_Click;
             // 
             // frmRegistrarEntrada
             // 
