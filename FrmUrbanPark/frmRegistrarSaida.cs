@@ -1,5 +1,7 @@
-﻿using BackUrbanPark.Model.DTO;
+﻿using BackUrbanPark.Model;
+using BackUrbanPark.Model.DTO;
 using BackUrbanPark.Repository;
+using BackUrbanPark.Services;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -17,6 +19,10 @@ namespace FrmUrbanPark
         private string _numVaga;
         private int _idVaga;
 
+        private DadosSaidaVeiculo? dadosSaida = null;
+        private decimal vlrPagamento = 0;
+        DateTime dataHoraSaida;
+
         public frmRegistrarSaida()
         {
             InitializeComponent();
@@ -31,7 +37,7 @@ namespace FrmUrbanPark
 
         private void frmRegistrarSaida_Load(object sender, EventArgs e)
         {
-            DadosSaidaVeiculo? dadosSaida = SaidaRepository.BuscarMovimentacaoAbertaPorIdVaga(_idVaga);
+            dadosSaida = SaidaRepository.BuscarMovimentacaoAbertaPorIdVaga(_idVaga);
 
             if (dadosSaida == null)
             {
@@ -47,7 +53,7 @@ namespace FrmUrbanPark
 
             atualizarHorarioSaida();
 
-            DateTime dataHoraSaida = dtInfoDtSaida.Value
+            dataHoraSaida = dtInfoDtSaida.Value
                 .AddHours(dtInfoHrSaida.Value.Hour)
                 .AddMinutes(dtInfoHrSaida.Value.Minute)
                 .AddSeconds(dtInfoHrSaida.Value.Second);
@@ -58,7 +64,7 @@ namespace FrmUrbanPark
 
         }
 
-        private void btnbtnAtualizarDtHora_Click(object sender, EventArgs e)
+        private void btnAtualizarDtHora_Click(object sender, EventArgs e)
         {
             atualizarHorarioSaida();
         }
@@ -76,25 +82,48 @@ namespace FrmUrbanPark
         {
             TimeSpan diferenca = hFim - hInicio;
 
-            int qtdHoras = (int)diferenca.TotalHours;
-
-            int qtdTotalHoras = diferenca.Hours;
+            int qtdHoras = diferenca.Hours;
             int qtdMinutes = diferenca.Minutes;
             int qtdDias = diferenca.Days;
 
-            if (qtdHoras >= 24)
+            vlrPagamento = TarifaService.calcularPagamento(qtdDias, qtdHoras, qtdMinutes);
+
+            if (qtdDias >= 24)
             {
-                txtInfoTempoPermanencia.Text = $"{qtdDias.ToString()} {(qtdDias > 1 ? "dias" : "dia")}, {qtdTotalHoras:D2}:{qtdMinutes:D2}";
+                txtInfoTempoPermanencia.Text = $"{qtdDias.ToString()} {(qtdDias > 1 ? "dias" : "dia")}, {qtdHoras:D2}:{qtdMinutes:D2}";
             }
             else
             {
                 txtInfoTempoPermanencia.Text = $"{qtdHoras:D2}:{qtdMinutes:D2}";
             }
+
+            txtValorAPagar.Text = vlrPagamento.ToString("C2");
+
         }
+
 
         private void btnCancelar_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void btnRegistrarSaida_Click(object sender, EventArgs e)
+        {
+            if(dadosSaida == null)
+            {
+                MessageBox.Show("Movimentação não encontrada!", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+
+                return;
+            }
+
+            bool sucesso = SaidaRepository.RegistrarSaida(dadosSaida.IdMovimentacao, dataHoraSaida, vlrPagamento);
+
+            if (sucesso)
+            {
+                MessageBox.Show("Movimentação registrada com sucesso", "Sucesso", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                this.DialogResult = DialogResult.OK;
+            }
         }
     }
 }

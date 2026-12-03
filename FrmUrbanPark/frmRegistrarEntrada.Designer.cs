@@ -82,7 +82,7 @@
             grpBuscarVeiculo.Controls.Add(mskPlacaveiculo);
             grpBuscarVeiculo.Controls.Add(lblPlacaVeiculo);
             grpBuscarVeiculo.Font = new Font("Tahoma", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            grpBuscarVeiculo.ForeColor = Color.DeepPink;
+            grpBuscarVeiculo.ForeColor = Color.FromArgb(55, 64, 72);
             grpBuscarVeiculo.Location = new Point(22, 166);
             grpBuscarVeiculo.Name = "grpBuscarVeiculo";
             grpBuscarVeiculo.Size = new Size(721, 85);
@@ -128,7 +128,7 @@
             grpDadosVeiculo.Controls.Add(txtNomeCliente);
             grpDadosVeiculo.Controls.Add(lblCliente);
             grpDadosVeiculo.Font = new Font("Tahoma", 12F, FontStyle.Bold);
-            grpDadosVeiculo.ForeColor = Color.DeepPink;
+            grpDadosVeiculo.ForeColor = Color.FromArgb(55, 64, 72);
             grpDadosVeiculo.Location = new Point(22, 262);
             grpDadosVeiculo.Name = "grpDadosVeiculo";
             grpDadosVeiculo.Size = new Size(301, 132);
@@ -183,7 +183,7 @@
             grpMovimentacao.Controls.Add(txtVagaSelecionada);
             grpMovimentacao.Controls.Add(lblVagaSelecionada);
             grpMovimentacao.Font = new Font("Tahoma", 12F, FontStyle.Bold);
-            grpMovimentacao.ForeColor = Color.DeepPink;
+            grpMovimentacao.ForeColor = Color.FromArgb(55, 64, 72);
             grpMovimentacao.Location = new Point(329, 262);
             grpMovimentacao.Name = "grpMovimentacao";
             grpMovimentacao.Size = new Size(414, 132);

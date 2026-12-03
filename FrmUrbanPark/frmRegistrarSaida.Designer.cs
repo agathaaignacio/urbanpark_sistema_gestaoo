@@ -51,22 +51,22 @@
             lblDataSaida = new Label();
             lblDataHoraEntrada = new Label();
             grpCalculo = new GroupBox();
-            pnlValorPagar = new Panel();
-            lblValorAPagar = new Label();
-            lblValorTotal = new Label();
             txtInfoTarifa = new TextBox();
             txtInfoTempoPermanencia = new TextBox();
             lblTempoPermanencia = new Label();
             lblTarifaVigente = new Label();
+            txtValorAPagar = new TextBox();
+            label2 = new Label();
             btnRegistrarSaida = new Button();
             btnCancelar = new Button();
+            panel1 = new Panel();
             pnlCabecalho.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             grpBuscarVeiculo.SuspendLayout();
             grpDadosVeiculo.SuspendLayout();
             grpMovimentacao.SuspendLayout();
             grpCalculo.SuspendLayout();
-            pnlValorPagar.SuspendLayout();
+            panel1.SuspendLayout();
             SuspendLayout();
             // 
             // pnlCabecalho
@@ -95,7 +95,7 @@
             grpBuscarVeiculo.Controls.Add(mskPlacaveiculo);
             grpBuscarVeiculo.Controls.Add(lblPlacaVeiculo);
             grpBuscarVeiculo.Font = new Font("Tahoma", 12F, FontStyle.Bold);
-            grpBuscarVeiculo.ForeColor = Color.DeepPink;
+            grpBuscarVeiculo.ForeColor = Color.FromArgb(55, 64, 72);
             grpBuscarVeiculo.Location = new Point(20, 146);
             grpBuscarVeiculo.Name = "grpBuscarVeiculo";
             grpBuscarVeiculo.Size = new Size(776, 75);
@@ -106,6 +106,7 @@
             // btnBuscarPorPlaca
             // 
             btnBuscarPorPlaca.Font = new Font("Tahoma", 9.75F, FontStyle.Bold);
+            btnBuscarPorPlaca.ForeColor = Color.FromArgb(55, 64, 72);
             btnBuscarPorPlaca.Image = (Image)resources.GetObject("btnBuscarPorPlaca.Image");
             btnBuscarPorPlaca.ImageAlign = ContentAlignment.MiddleLeft;
             btnBuscarPorPlaca.Location = new Point(384, 26);
@@ -143,7 +144,7 @@
             grpDadosVeiculo.Controls.Add(lblCorModelo);
             grpDadosVeiculo.Controls.Add(lblCliente);
             grpDadosVeiculo.Font = new Font("Tahoma", 12F, FontStyle.Bold);
-            grpDadosVeiculo.ForeColor = Color.DeepPink;
+            grpDadosVeiculo.ForeColor = Color.FromArgb(55, 64, 72);
             grpDadosVeiculo.Location = new Point(20, 227);
             grpDadosVeiculo.Name = "grpDadosVeiculo";
             grpDadosVeiculo.Size = new Size(363, 176);
@@ -155,8 +156,9 @@
             // 
             txtNumeroVaga.Location = new Point(62, 121);
             txtNumeroVaga.Name = "txtNumeroVaga";
-            txtNumeroVaga.Size = new Size(124, 27);
+            txtNumeroVaga.Size = new Size(50, 27);
             txtNumeroVaga.TabIndex = 9;
+            txtNumeroVaga.TextAlign = HorizontalAlignment.Center;
             // 
             // txtNomeCliente
             // 
@@ -180,7 +182,7 @@
             // 
             txtCorModelo.Location = new Point(106, 76);
             txtCorModelo.Name = "txtCorModelo";
-            txtCorModelo.Size = new Size(170, 27);
+            txtCorModelo.Size = new Size(184, 27);
             txtCorModelo.TabIndex = 4;
             // 
             // lblCorModelo
@@ -215,7 +217,7 @@
             grpMovimentacao.Controls.Add(lblDataSaida);
             grpMovimentacao.Controls.Add(lblDataHoraEntrada);
             grpMovimentacao.Font = new Font("Tahoma", 12F, FontStyle.Bold);
-            grpMovimentacao.ForeColor = Color.DeepPink;
+            grpMovimentacao.ForeColor = Color.FromArgb(55, 64, 72);
             grpMovimentacao.Location = new Point(12, 409);
             grpMovimentacao.Name = "grpMovimentacao";
             grpMovimentacao.Size = new Size(371, 140);
@@ -225,7 +227,7 @@
             // 
             // btnAtualizarDtHora
             // 
-            btnAtualizarDtHora.BackColor = Color.Pink;
+            btnAtualizarDtHora.BackColor = Color.FromArgb(212, 217, 222);
             btnAtualizarDtHora.Font = new Font("Tahoma", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnAtualizarDtHora.Location = new Point(268, 102);
             btnAtualizarDtHora.Name = "btnAtualizarDtHora";
@@ -300,13 +302,13 @@
             // 
             // grpCalculo
             // 
-            grpCalculo.Controls.Add(pnlValorPagar);
+            grpCalculo.Controls.Add(panel1);
             grpCalculo.Controls.Add(txtInfoTarifa);
             grpCalculo.Controls.Add(txtInfoTempoPermanencia);
             grpCalculo.Controls.Add(lblTempoPermanencia);
             grpCalculo.Controls.Add(lblTarifaVigente);
             grpCalculo.Font = new Font("Tahoma", 12F, FontStyle.Bold);
-            grpCalculo.ForeColor = Color.DeepPink;
+            grpCalculo.ForeColor = Color.FromArgb(55, 64, 72);
             grpCalculo.Location = new Point(389, 237);
             grpCalculo.Name = "grpCalculo";
             grpCalculo.Size = new Size(436, 166);
@@ -314,46 +316,9 @@
             grpCalculo.TabStop = false;
             grpCalculo.Text = "Cálculo do Estacionamento";
             // 
-            // pnlValorPagar
-            // 
-            pnlValorPagar.BackColor = Color.FromArgb(215, 240, 215);
-            pnlValorPagar.BorderStyle = BorderStyle.FixedSingle;
-            pnlValorPagar.Controls.Add(lblValorAPagar);
-            pnlValorPagar.Controls.Add(lblValorTotal);
-            pnlValorPagar.Location = new Point(21, 108);
-            pnlValorPagar.Name = "pnlValorPagar";
-            pnlValorPagar.Size = new Size(394, 42);
-            pnlValorPagar.TabIndex = 8;
-            // 
-            // lblValorAPagar
-            // 
-            lblValorAPagar.BackColor = Color.Transparent;
-            lblValorAPagar.Dock = DockStyle.Left;
-            lblValorAPagar.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblValorAPagar.ForeColor = Color.FromArgb(20, 30, 20);
-            lblValorAPagar.Location = new Point(0, 0);
-            lblValorAPagar.Name = "lblValorAPagar";
-            lblValorAPagar.Padding = new Padding(10, 0, 0, 0);
-            lblValorAPagar.Size = new Size(130, 40);
-            lblValorAPagar.TabIndex = 5;
-            lblValorAPagar.Text = "Valor a Pagar:";
-            lblValorAPagar.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // lblValorTotal
-            // 
-            lblValorTotal.BackColor = Color.Transparent;
-            lblValorTotal.Dock = DockStyle.Right;
-            lblValorTotal.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblValorTotal.ForeColor = Color.FromArgb(10, 55, 15);
-            lblValorTotal.Location = new Point(280, 0);
-            lblValorTotal.Name = "lblValorTotal";
-            lblValorTotal.Padding = new Padding(0, 0, 12, 0);
-            lblValorTotal.Size = new Size(112, 40);
-            lblValorTotal.TabIndex = 5;
-            lblValorTotal.TextAlign = ContentAlignment.MiddleLeft;
-            // 
             // txtInfoTarifa
             // 
+            txtInfoTarifa.BackColor = Color.LightGray;
             txtInfoTarifa.Location = new Point(104, 69);
             txtInfoTarifa.Name = "txtInfoTarifa";
             txtInfoTarifa.Size = new Size(141, 27);
@@ -388,6 +353,28 @@
             lblTarifaVigente.TabIndex = 5;
             lblTarifaVigente.Text = "Tarifa Vigente:";
             // 
+            // txtValorAPagar
+            // 
+            txtValorAPagar.BackColor = Color.FromArgb(234, 250, 234);
+            txtValorAPagar.Font = new Font("Tahoma", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            txtValorAPagar.ForeColor = Color.DarkGreen;
+            txtValorAPagar.Location = new Point(233, 3);
+            txtValorAPagar.Name = "txtValorAPagar";
+            txtValorAPagar.Size = new Size(150, 33);
+            txtValorAPagar.TabIndex = 8;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.BackColor = Color.FromArgb(234, 250, 234);
+            label2.Font = new Font("Segoe UI Semibold", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label2.ForeColor = Color.DarkGreen;
+            label2.Location = new Point(12, 7);
+            label2.Name = "label2";
+            label2.Size = new Size(130, 25);
+            label2.TabIndex = 11;
+            label2.Text = "Valor a Pagar:";
+            // 
             // btnRegistrarSaida
             // 
             btnRegistrarSaida.BackColor = Color.OliveDrab;
@@ -402,6 +389,7 @@
             btnRegistrarSaida.Text = "Registrar Saída";
             btnRegistrarSaida.TextAlign = ContentAlignment.MiddleRight;
             btnRegistrarSaida.UseVisualStyleBackColor = false;
+            btnRegistrarSaida.Click += btnRegistrarSaida_Click;
             // 
             // btnCancelar
             // 
@@ -417,6 +405,16 @@
             btnCancelar.TextAlign = ContentAlignment.MiddleRight;
             btnCancelar.UseVisualStyleBackColor = false;
             btnCancelar.Click += btnCancelar_Click;
+            // 
+            // panel1
+            // 
+            panel1.BackColor = Color.FromArgb(234, 250, 234);
+            panel1.Controls.Add(label2);
+            panel1.Controls.Add(txtValorAPagar);
+            panel1.Location = new Point(16, 120);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(391, 40);
+            panel1.TabIndex = 8;
             // 
             // frmRegistrarSaida
             // 
@@ -445,7 +443,8 @@
             grpMovimentacao.PerformLayout();
             grpCalculo.ResumeLayout(false);
             grpCalculo.PerformLayout();
-            pnlValorPagar.ResumeLayout(false);
+            panel1.ResumeLayout(false);
+            panel1.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -470,17 +469,17 @@
         private Label lblDataSaida;
         private GroupBox grpCalculo;
         private Label lblTempoPermanencia;
-        private Label lblValorAPagar;
         private Label lblTarifaVigente;
-        private Label lblValorTotal;
         private Button btnRegistrarSaida;
         private TextBox txtNomeCliente;
         private TextBox txtNumeroVaga;
         private TextBox txtInfoTempoPermanencia;
         private TextBox txtInfoTarifa;
-        private Panel pnlValorPagar;
         private Button btnCancelar;
         private DateTimePicker dtInfDtHoraEntrada;
         private Button btnAtualizarDtHora;
+        private Label label2;
+        private TextBox txtValorAPagar;
+        private Panel panel1;
     }
 }
