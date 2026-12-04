@@ -70,12 +70,6 @@ namespace FrmUrbanPark
 
         private void btnRegistrarEntrada_Click(object sender, EventArgs e)
         {
-            /* Criar um objeto de movimentação:
-            - Data/Hora - OK
-            - id_vaga - OK
-            - id_veiculo - OK
-            - id_funcionario - OK
-            */
 
             if (dadosVeiculo == null)
             {
